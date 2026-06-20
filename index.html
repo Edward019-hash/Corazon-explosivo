@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>✦ Edward-Night ✦ Corazón de Amor</title>
+<style>
+  /* ====== ✦ Hecho por Edward-Night ✦ ====== */
+  :root{
+    --bg: #0a0618;
+    --neon1:#a855f7;   /* Morado principal */
+    --neon2:#7c3aed;   /* Morado oscuro */
+    --neon3:#ec4899;   /* Rosa */
+    --neon4:#c084fc;   /* Morado claro */
+  }
+  html,body{
+    height:100%;
+    margin:0;
+    background:var(--bg);
+    overflow:hidden;
+    color:#fff;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  }
+
+  /* Texto central */
+  .center-text {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-weight: bold;
+    font-family: 'Pacifico', cursive;
+    color: #c084fc;
+    text-shadow: 0 0 20px rgba(168, 85, 247, 0.8), 0 0 40px rgba(124, 58, 237, 0.5), 0 0 60px rgba(168, 85, 247, 0.3);
+    z-index: 10;
+    pointer-events: none;
+    animation: textGlow 3s ease-in-out infinite alternate;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  @keyframes textGlow {
+    0% { text-shadow: 0 0 20px rgba(168, 85, 247, 0.8), 0 0 40px rgba(124, 58, 237, 0.5); }
+    100% { text-shadow: 0 0 30px rgba(168, 85, 247, 1), 0 0 60px rgba(124, 58, 237, 0.8), 0 0 80px rgba(168, 85, 247, 0.5); }
+  }
+
+  /* Créditos Edward-Night */
+  .credits {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Pacifico', cursive;
+    font-size: 1.2rem;
+    color: #c084fc;
+    text-shadow: 0 0 15px rgba(168,85,247,0.8), 0 0 30px rgba(124,58,237,0.5);
+    z-index: 100;
+    background: rgba(10, 6, 24, 0.7);
+    backdrop-filter: blur(8px);
+    padding: 10px 28px;
+    border-radius: 50px;
+    border: 1px solid rgba(168,85,247,0.3);
+    animation: creditsGlow 3s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  @keyframes creditsGlow {
+    0% { text-shadow: 0 0 15px rgba(168,85,247,0.8); }
+    100% { text-shadow: 0 0 25px rgba(168,85,247,1), 0 0 40px rgba(124,58,237,0.8); }
+  }
+
+  /* Instrucciones */
+  .instructions {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Georgia', serif;
+    font-size: 0.9rem;
+    color: #c084fc;
+    text-shadow: 0 0 10px rgba(168,85,247,0.5);
+    z-index: 100;
+    background: rgba(10, 6, 24, 0.5);
+    backdrop-filter: blur(5px);
+    padding: 8px 20px;
+    border-radius: 50px;
+    border: 1px solid rgba(168,85,247,0.2);
+    opacity: 0.7;
+    animation: fadeInOut 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes fadeInOut {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .badges{
+    position:fixed; top:18px; right:18px;
+    display:flex; gap:10px; font-weight:600; opacity:.85;
+    z-index: 100;
+  }
+  .badge{
+    padding:6px 12px;
+    border-radius:999px;
+    border:1px solid rgba(168,85,247,0.3);
+    background:rgba(10,6,24,0.8);
+    color: #c084fc;
+    font-size: 0.8rem;
+    backdrop-filter: blur(4px);
+  }
+  canvas{ display:block; width:100vw; height:100vh; }
+
+  @media (max-width: 600px) {
+    .center-text { font-size: 1.8rem; }
+    .credits { font-size: 0.9rem; padding: 6px 15px; bottom: 15px; }
+    .instructions { font-size: 0.7rem; padding: 5px 12px; top: 15px; }
+    .badges { display: none; }
+  }
+</style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+
+  <div class="center-text">💜 Te Amo Edward-Night 💜</div>
+  <div class="instructions">💜 Haz clic/toca para hacer explotar el amor 💜</div>
+  <div class="credits">✦ Hecho por Edward-Night ✦</div>
+  <div class="badges">
+    <span class="badge">💜 Amor</span>
+    <span class="badge">✨ Eterno</span>
+  </div>
+
+<script>
+/* ===========================================================
+   HEART NEON + PARTICLE TRAILS (Canvas 2D)
+   ✦ Hecho por Edward-Night ✦
+   =========================================================== */
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // Resize canvas to full screen (hi-dpi aware)
+  const resize = () => {
+    const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+    canvas.width  = Math.floor(innerWidth  * dpr);
+    canvas.height = Math.floor(innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  addEventListener('resize', resize, {passive:true});
+  resize();
+
+  // Parametric heart equation
+  const heartPoint = (t, scale = 12) => {
+    const x = 16 * Math.sin(t) ** 3;
+    const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+    return { x: x * scale, y: -y * scale };
+  };
+
+  // Pre-calculate outline points
+  const outline = [];
+  const OUTLINE_STEPS = 800;
+  for (let i = 0; i <= OUTLINE_STEPS; i++) {
+    const t = (i / OUTLINE_STEPS) * Math.PI * 2;
+    outline.push(heartPoint(t));
+  }
+
+  // Particles array
+  const particles = [];
+  const MAX_PARTICLES = 900;
+
+  // Colores personalizados (paleta morada/rosa)
+  const neonColors = ['#a855f7', '#7c3aed', '#c084fc', '#ec4899', '#d946ef', '#f472b6', '#8b5cf6'];
+
+  function spawnParticle() {
+    const p = outline[(Math.random() * outline.length) | 0];
+    const vx = p.x;
+    const vy = p.y;
+    const mag = Math.hypot(vx, vy) || 1;
+    const speed = 0.015 + Math.random() * 0.035;
+    const life = 700 + Math.random() * 900;
+
+    particles.push({
+      x: p.x, y: p.y,
+      vx: (vx / mag) * (speed * (40 + Math.random()*40)),
+      vy: (vy / mag) * (speed * (40 + Math.random()*40)),
+      r: 2 + Math.random() * 2.5,
+      born: performance.now(),
+      life,
+      huePick: Math.random(),
+      color: neonColors[Math.floor(Math.random() * neonColors.length)]
+    });
+    if (particles.length > MAX_PARTICLES) particles.shift();
+  }
+
+  // Draw heart outline with neon glow
+  function drawNeonHeart(cx, cy, scaleOutline = 1) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.beginPath();
+    for (let i = 0; i < outline.length; i++) {
+      const p = outline[i];
+      if (i === 0) ctx.moveTo(p.x * scaleOutline, p.y * scaleOutline);
+      else ctx.lineTo(p.x * scaleOutline, p.y * scaleOutline);
+    }
+    ctx.closePath();
+
+    // Neon gradient (morado/rosa)
+    const grad = ctx.createLinearGradient(-200, -200, 200, 200);
+    grad.addColorStop(0, '#a855f7');
+    grad.addColorStop(0.3, '#7c3aed');
+    grad.addColorStop(0.6, '#ec4899');
+    grad.addColorStop(1, '#c084fc');
+
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 3;
+    ctx.shadowColor = grad;
+    ctx.shadowBlur = 30;
+    ctx.stroke();
+
+    // Inner thin stroke
+    ctx.shadowBlur = 0;
+    ctx.lineWidth = 1.2;
+    ctx.globalAlpha = 0.75;
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  // Animación
+  let last = performance.now();
+  function tick(now){
+    const dt = now - last; last = now;
+
+    // Background con efecto de estela
+    ctx.fillStyle = 'rgba(10, 6, 24, 0.20)';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    const cx = innerWidth/2, cy = innerHeight/2;
+
+    // Dibujar corazón
+    drawNeonHeart(cx, cy, 1);
+
+    // Spawn particles
+    const spawnCount = 6;
+    for (let i=0;i<spawnCount;i++) spawnParticle();
+
+    // Update & draw particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      const age = now - p.born;
+      if (age > p.life) { particles.splice(i,1); continue; }
+
+      const fade = 1 - age / p.life;
+      p.x += p.vx * dt * 0.016;
+      p.y += p.vy * dt * 0.016;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = Math.max(0, fade);
+
+      // Glow
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 18;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * (0.5 + fade), 0, Math.PI*2);
+      ctx.fill();
+
+      // Trail line
+      ctx.globalAlpha = Math.max(0, fade * 0.6);
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(p.x - p.vx * 0.08, p.y - p.vy * 0.08);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  // Click/touch boom effect
+  const boom = (mx, my) => {
+    mx -= innerWidth/2; my -= innerHeight/2;
+    for (let i = 0; i < 140; i++) {
+      particles.push({
+        x: mx, y: my,
+        vx: (Math.random() - .5) * 9,
+        vy: (Math.random() - .5) * 9,
+        r: 1.5 + Math.random()*2,
+        born: performance.now(),
+        life: 500 + Math.random()*600,
+        huePick: Math.random(),
+        color: neonColors[Math.floor(Math.random() * neonColors.length)]
+      });
+    }
+  };
+  addEventListener('click', e => boom(e.clientX, e.clientY));
+  addEventListener('touchstart', e => {
+    const t = e.touches[0];
+    boom(t.clientX, t.clientY);
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
